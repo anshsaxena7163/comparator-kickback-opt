@@ -1,0 +1,108 @@
+{
+ "run": "nsga2_robust_kb_dm_dec_s1",
+ "algo": "nsga2",
+ "mode": "robust",
+ "kb": "kb_dm_dec",
+ "pop": 32,
+ "gens": 25,
+ "seed": 1,
+ "seed_baseline": true,
+ "backend": "ngspice",
+ "cfg": "c9b68013",
+ "new_simulations": 766,
+ "minutes": 110.73,
+ "finished": "2026-11-21 11:12:31",
+ "python": "3.13.9",
+ "numpy": "2.5.5",
+ "tb": {
+  "tech": "sky130",
+  "pdk_lib": "/Users/anshsaxena/.ciel/sky130A/libs.tech/ngspice/sky130.lib.spice",
+  "corner": "tt",
+  "temp_c": 27.0,
+  "nmos": "sky130_fd_pr__nfet_01v8",
+  "pmos": "sky130_fd_pr__pfet_01v8",
+  "l_n": 0.15,
+  "l_p": 0.15,
+  "wf_max": 5.0,
+  "w_grid": 0.01,
+  "vdd": 1.2,
+  "vcm": 0.66,
+  "vid": 0.01,
+  "c_load": 1e-14,
+  "period": 4e-08,
+  "t_edge": 5e-11,
+  "n_warmup": 1,
+  "tmax": 2e-12,
+  "spice_opts": "reltol=1e-4 vntol=1e-7 abstol=1e-13 chgtol=1e-17",
+  "guard": 1e-10,
+  "timeout_s": 600.0,
+  "ngspice": "ngspice",
+  "vod_ok_frac": 0.9,
+  "vrst_ok_frac": 0.95,
+  "max_delay_frac": 0.25,
+  "adc_bits": 10,
+  "adc_vfs": 1.8,
+  "max_delay": 1e-08,
+  "lsb": 0.0017578125
+ },
+ "sources": [
+  {
+   "name": "R1k",
+   "kind": "res",
+   "rs": 1000.0,
+   "c": 0.0,
+   "rs_n": null
+  },
+  {
+   "name": "Rp10k_n1k",
+   "kind": "res",
+   "rs": 10000.0,
+   "c": 0.0,
+   "rs_n": 1000.0
+  },
+  {
+   "name": "Rp20k_n1k",
+   "kind": "res",
+   "rs": 20000.0,
+   "c": 0.0,
+   "rs_n": 1000.0
+  },
+  {
+   "name": "Rp1k_n10k",
+   "kind": "res",
+   "rs": 1000.0,
+   "c": 0.0,
+   "rs_n": 10000.0
+  },
+  {
+   "name": "SAR_eq",
+   "kind": "sar",
+   "rs": 1000.0,
+   "c": 5e-13,
+   "rs_n": null
+  },
+  {
+   "name": "SAR_p10k",
+   "kind": "sar",
+   "rs": 10000.0,
+   "c": 5e-13,
+   "rs_n": 1000.0
+  },
+  {
+   "name": "SAR_p20k",
+   "kind": "sar",
+   "rs": 20000.0,
+   "c": 5e-13,
+   "rs_n": 1000.0
+  }
+ ],
+ "robust_reference": {
+  "R1k": 0.0009954126000000004,
+  "Rp10k_n1k": 0.072333508549,
+  "Rp20k_n1k": 0.081636325294,
+  "Rp1k_n10k": 0.069791172705,
+  "SAR_eq": 0.0015852066156366654,
+  "SAR_p10k": 0.071096969671,
+  "SAR_p20k": 0.078850997964
+ }
+}

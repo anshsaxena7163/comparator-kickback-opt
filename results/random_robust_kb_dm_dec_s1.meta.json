@@ -1,0 +1,100 @@
+{
+ "run": "random_robust_kb_dm_dec_s1",
+ "algo": "random",
+ "mode": "robust",
+ "kb": "kb_dm_dec",
+ "pop": 48,
+ "gens": 40,
+ "seed": 1,
+ "seed_baseline": false,
+ "backend": "ngspice",
+ "cfg": "af3574a4",
+ "new_simulations": 1969,
+ "minutes": 168.49,
+ "finished": "2026-11-21 05:42:12",
+ "python": "3.13.9",
+ "numpy": "2.5.5",
+ "tb": {
+  "tech": "sky130",
+  "pdk_lib": "/Users/anshsaxena/.ciel/sky130A/libs.tech/ngspice/sky130.lib.spice",
+  "corner": "tt",
+  "temp_c": 27.0,
+  "nmos": "sky130_fd_pr__nfet_01v8",
+  "pmos": "sky130_fd_pr__pfet_01v8",
+  "l_n": 0.15,
+  "l_p": 0.15,
+  "wf_max": 5.0,
+  "w_grid": 0.01,
+  "vdd": 1.8,
+  "vcm": 1.0,
+  "vid": 0.01,
+  "c_load": 1e-14,
+  "period": 1e-08,
+  "t_edge": 5e-11,
+  "n_warmup": 1,
+  "tmax": 2e-12,
+  "spice_opts": "reltol=1e-4 vntol=1e-7 abstol=1e-13 chgtol=1e-17",
+  "guard": 1e-10,
+  "timeout_s": 600.0,
+  "ngspice": "ngspice",
+  "vod_ok_frac": 0.9,
+  "vrst_ok_frac": 0.95,
+  "max_delay_frac": 0.25,
+  "adc_bits": 10,
+  "adc_vfs": 1.8,
+  "max_delay": 2.5e-09,
+  "lsb": 0.0017578125
+ },
+ "sources": [
+  {
+   "name": "R1k",
+   "kind": "res",
+   "rs": 1000.0,
+   "c": 0.0,
+   "rs_n": null
+  },
+  {
+   "name": "Rp2k_n1k",
+   "kind": "res",
+   "rs": 2000.0,
+   "c": 0.0,
+   "rs_n": 1000.0
+  },
+  {
+   "name": "Rp5k_n1k",
+   "kind": "res",
+   "rs": 5000.0,
+   "c": 0.0,
+   "rs_n": 1000.0
+  },
+  {
+   "name": "Rp1k_n5k",
+   "kind": "res",
+   "rs": 1000.0,
+   "c": 0.0,
+   "rs_n": 5000.0
+  },
+  {
+   "name": "SAR_eq",
+   "kind": "sar",
+   "rs": 1000.0,
+   "c": 5e-13,
+   "rs_n": null
+  },
+  {
+   "name": "SAR_p5k",
+   "kind": "sar",
+   "rs": 5000.0,
+   "c": 5e-13,
+   "rs_n": 1000.0
+  }
+ ],
+ "robust_reference": {
+  "R1k": 0.008369483738999999,
+  "Rp2k_n1k": 0.074029397628,
+  "Rp5k_n1k": 0.16403430009,
+  "Rp1k_n5k": 0.1584125316,
+  "SAR_eq": 0.009404822466000001,
+  "SAR_p5k": 0.15733890620000002
+ }
+}

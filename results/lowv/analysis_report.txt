@@ -1,0 +1,144 @@
+1. RUNS
+                      run  algo   mode  seed  designs  failed
+nsga2_ed-R1k_kb_dm_dec_s1 nsga2 ed:R1k     1      763       0
+nsga2_robust_kb_dm_dec_s1 nsga2 robust     1      766       0
+
+pool: 1499 distinct designs from 2 runs; kickback metric: kb_dm_dec
+
+2. PARETO FRONTS (designs of the pool that are optimal for each source)
+   R1k       191 designs   energy    44.7..  591.3 fJ   delay  946.0..9251.9 ps   kickback    0.108..    2.28 LSB
+   Rp10k_n1k   63 designs   energy    45.5..  254.8 fJ   delay 4826.9..9221.6 ps   kickback     13.1..    99.7 LSB
+   Rp20k_n1k   58 designs   energy    46.8..   58.4 fJ   delay 6758.3..9667.7 ps   kickback       21..    45.2 LSB
+   Rp1k_n10k  246 designs   energy    43.9..  145.0 fJ   delay  849.7..8687.5 ps   kickback     12.6..    42.3 LSB
+   SAR_eq    106 designs   energy    44.6..  120.6 fJ   delay 1123.3..8705.3 ps   kickback    0.451..    2.65 LSB
+   SAR_p10k   57 designs   energy    45.4..   58.7 fJ   delay 4871.6..9454.8 ps   kickback     12.9..    38.6 LSB
+   SAR_p20k   61 designs   energy    46.6..   56.7 fJ   delay 6790.1..9886.7 ps   kickback     20.7..      47 LSB
+   robust front         49 designs
+   hand baseline         1 designs
+   Yuan fix (literal)    1 designs
+   Yuan fix (scaled)     1 designs
+   energy+delay only    54 designs
+
+3. EXCESS KICKBACK, median (rows: sized for; columns: driven by; 1.0 = nothing lost)
+                    R1k  Rp10k_n1k  Rp20k_n1k  Rp1k_n10k  SAR_eq  SAR_p10k  SAR_p20k
+front@R1k             1       1.01       1.03       1.01    1.02      1.01      1.02
+front@Rp10k_n1k       1          1          1          1    1.03         1         1
+front@Rp20k_n1k    1.01          1          1          1    1.05         1         1
+front@Rp1k_n10k    1.03          1          1          1    1.07         1         1
+front@SAR_eq          1          1       1.03       1.01       1         1      1.02
+front@SAR_p10k        1          1          1          1    1.03         1         1
+front@SAR_p20k        1          1       1.01          1    1.05         1         1
+robust front          1          1          1          1    1.03         1         1
+hand baseline      1.14        NaN        NaN       1.49    1.59       NaN       NaN
+Yuan fix (literal) 1.36       12.5        NaN       8.45    1.82      9.44       NaN
+Yuan fix (scaled)   NaN        NaN        NaN        NaN     NaN       NaN       NaN
+energy+delay only     1          1       1.04          1       1         1      1.03
+
+4. EXCESS KICKBACK, 90th percentile
+                    R1k  Rp10k_n1k  Rp20k_n1k  Rp1k_n10k  SAR_eq  SAR_p10k  SAR_p20k
+front@R1k          1.05       1.11       1.13        1.1    1.13      1.11       1.1
+front@Rp10k_n1k    1.16       1.07       1.06       1.12    1.16      1.07      1.06
+front@Rp20k_n1k    1.51       1.32       1.06       1.32    1.13      1.32      1.05
+front@Rp1k_n10k    1.43       1.02        1.1       1.01    1.53      1.03      1.07
+front@SAR_eq       1.06       1.13       1.46       1.11    1.07      1.14      1.42
+front@SAR_p10k     1.08       1.04       1.08       1.06    1.15      1.05      1.06
+front@SAR_p20k      1.7       1.36       1.07       1.45    1.14      1.37      1.06
+robust front       1.61       1.35       1.06       1.37    1.13      1.36      1.04
+hand baseline      1.14        NaN        NaN       1.49    1.59       NaN       NaN
+Yuan fix (literal) 1.36       12.5        NaN       8.45    1.82      9.44       NaN
+Yuan fix (scaled)   NaN        NaN        NaN        NaN     NaN       NaN       NaN
+energy+delay only  1.03       1.02        1.3       1.02    1.05      1.02      1.17
+
+5. HYPERVOLUME KEPT (1.0 = nothing lost)
+                     R1k  Rp10k_n1k  Rp20k_n1k  Rp1k_n10k  SAR_eq  SAR_p10k  SAR_p20k
+front@R1k              1      0.986      0.975      0.919       1     0.982     0.978
+front@Rp10k_n1k    0.773          1      0.992      0.808   0.754         1     0.993
+front@Rp20k_n1k    0.603      0.863          1      0.652   0.567     0.923         1
+front@Rp1k_n10k    0.996      0.969      0.986          1   0.991     0.998     0.986
+front@SAR_eq       0.993      0.969       0.89      0.844       1     0.926     0.919
+front@SAR_p10k     0.773      0.996       0.99      0.808   0.754         1     0.991
+front@SAR_p20k     0.624      0.894      0.999      0.669    0.59     0.942         1
+robust front       0.603      0.863      0.989       0.65   0.567     0.928     0.992
+hand baseline      0.629          0          0        0.1   0.185         0         0
+Yuan fix (literal) 0.367          0          0          0       0         0         0
+Yuan fix (scaled)      0          0          0          0       0         0         0
+energy+delay only  0.975      0.901      0.594      0.743    0.99     0.764     0.676
+
+6. SHARE OF DESIGNS IN COMMON WITH THE COLUMN'S OWN FRONT
+                     R1k  Rp10k_n1k  Rp20k_n1k  Rp1k_n10k  SAR_eq  SAR_p10k  SAR_p20k
+front@R1k              1      0.204      0.153      0.336   0.456     0.198     0.167
+front@Rp10k_n1k    0.204          1      0.458      0.198   0.119     0.875     0.494
+front@Rp20k_n1k    0.153      0.458          1      0.134  0.0513     0.474     0.776
+front@Rp1k_n10k    0.336      0.198      0.134          1   0.231     0.202     0.146
+front@SAR_eq       0.456      0.119     0.0513      0.231       1     0.109    0.0637
+front@SAR_p10k     0.198      0.875      0.474      0.202   0.109         1     0.513
+front@SAR_p20k     0.167      0.494      0.776      0.146  0.0637     0.513         1
+robust front       0.159      0.436      0.783      0.122  0.0616     0.452     0.803
+hand baseline          0          0          0          0       0         0         0
+Yuan fix (literal)     0          0          0          0       0         0         0
+Yuan fix (scaled)      0          0          0          0       0         0         0
+energy+delay only  0.283     0.0935     0.0275      0.195   0.481     0.099    0.0455
+
+7. SHARE OF THE ROW'S DESIGNS THAT BREAK A CONSTRAINT AT THE COLUMN SOURCE
+                    R1k  Rp10k_n1k  Rp20k_n1k  Rp1k_n10k  SAR_eq  SAR_p10k  SAR_p20k
+front@R1k             0      0.597      0.639          0       0     0.597     0.639
+front@Rp10k_n1k       0          0       0.19          0       0         0     0.175
+front@Rp20k_n1k       0          0          0          0       0         0         0
+front@Rp1k_n10k       0      0.785      0.809          0       0     0.785     0.805
+front@SAR_eq          0      0.802      0.858          0       0     0.802     0.849
+front@SAR_p10k        0          0       0.14          0       0         0     0.123
+front@SAR_p20k        0          0          0          0       0         0         0
+robust front          0          0          0          0       0         0         0
+hand baseline         0          1          1          0       0         1         1
+Yuan fix (literal)    0          0          1          0       0         0         1
+Yuan fix (scaled)     1          1          1          1       1         1         1
+energy+delay only     0      0.815       0.87          0       0     0.815      0.87
+
+   off-diagonal excess kickback (fixed-source fronts): median 1.00x, largest 1.07x
+   robust front, same measure: median 1.00x, largest 1.03x
+
+8. MEDIAN WIDTH (um) ON EACH FRONT
+                   w_in  l_in  w_tail  l_tail  w_ln  w_lp  w_rso  w_rsi
+front@R1k          8.83  0.15    2.81    0.19  0.72  0.63   0.98   0.61
+front@Rp10k_n1k    3.43  0.38    0.66    0.58  0.85  0.86   1.02   0.61
+front@Rp20k_n1k    3.31  0.38    0.66    0.59 0.885  0.79      1   0.62
+front@Rp1k_n10k    12.9  0.15    2.98    0.18  0.78  0.63   0.98   0.64
+front@SAR_eq         11  0.15     4.7    0.17  0.68  0.63  0.755  0.575
+front@SAR_p10k     3.43  0.39    0.65    0.58  0.85  0.77   1.02   0.61
+front@SAR_p20k     3.31  0.38    0.66    0.57  0.89  0.89   1.02   0.62
+robust front       3.31  0.38    0.66    0.57  0.85  0.76      1   0.62
+energy+delay only  12.9  0.15    4.31    0.17 0.685  0.63  0.715   0.57
+   Medians over a whole front mix low-energy and high-speed designs; use them as a first look only.
+
+9. DESIGNING TO A SPEC: kickback <= 29.3 LSB, delay <= 2549 ps   [delay and kickback limit chosen automatically; set --k-spec-lsb / --d-spec-ps]
+   Each row is the lowest-energy design in the pool that meets the spec with the named source.
+   Right-hand block: its kickback, as a multiple of the budget, with every source (above 1 = spec broken).
+              energy_fJ  delay_ps  w_in  l_in  w_tail  l_tail  w_ln  w_lp  w_rso  w_rsi  K@R1k  K@Rp10k_n1k  K@Rp20k_n1k  K@Rp1k_n10k  K@SAR_eq  K@SAR_p10k  K@SAR_p20k
+R1k                53.7  2.17e+03  8.83  0.15    1.45    0.17  0.62  0.63   0.64   0.58 0.0203         1.16         1.46         1.11    0.0237        1.14        1.42
+Rp10k_n1k           NaN       NaN   NaN   NaN     NaN     NaN   NaN   NaN    NaN    NaN    NaN          NaN          NaN          NaN       NaN         NaN         NaN
+Rp20k_n1k           NaN       NaN   NaN   NaN     NaN     NaN   NaN   NaN    NaN    NaN    NaN          NaN          NaN          NaN       NaN         NaN         NaN
+Rp1k_n10k          72.9  2.28e+03  13.7  0.18     1.7    0.33  1.33  0.63   1.04   0.57 0.0236         1.03         1.33        0.992    0.0499       0.998        1.28
+SAR_eq             53.5  2.34e+03  8.83  0.15    1.45    0.17  0.62  0.63   0.64   0.58 0.0203         1.16         1.46         1.11    0.0237        1.14        1.42
+SAR_p10k            NaN       NaN   NaN   NaN     NaN     NaN   NaN   NaN    NaN    NaN    NaN          NaN          NaN          NaN       NaN         NaN         NaN
+SAR_p20k            NaN       NaN   NaN   NaN     NaN     NaN   NaN   NaN    NaN    NaN    NaN          NaN          NaN          NaN       NaN         NaN         NaN
+every source        NaN       NaN   NaN   NaN     NaN     NaN   NaN   NaN    NaN    NaN    NaN          NaN          NaN          NaN       NaN         NaN         NaN
+   no pool design meets this spec with every source.
+
+figure -> results/lowv/fig_cross_excess.png
+figure -> results/lowv/fig_fronts.png
+figure -> results/lowv/fig_sizing.png
+figure -> results/lowv/fig_spec_energy.png
+
+(no source has both an NSGA-II and a random-search run: convergence figure skipped)
+
+11. PRICE OF ROBUSTNESS: lowest energy that works with a set of sources, against a delay budget
+    (a design counts only if it decides correctly within the budget with every source in the set;
+     its energy is the largest over those sources)
+   sources                            fastest possible  energy there  lowest energy
+   balanced source only                        1123 ps        122 fJ          45 fJ
+   balanced + 10k/1k                           4827 ps        255 fJ          46 fJ
+   balanced + 20k/1k                           6758 ps         56 fJ          47 fJ
+   balanced + SAR 10k/1k                       4872 ps         58 fJ          45 fJ
+   balanced + SAR 20k/1k                       6790 ps         55 fJ          47 fJ
+   every source                                6790 ps         56 fJ          47 fJ
+figure -> results/lowv/fig_price.png

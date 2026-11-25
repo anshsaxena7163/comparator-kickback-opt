@@ -1,0 +1,9 @@
+variable,device,spread
+w_in,"input pair M1, M2 (width)",3.04935443080537
+l_in,"input pair M1, M2 (length)",5.5384707621712
+w_tail,clocked tail switch M0 (width),2.2553020747396957
+l_tail,clocked tail switch M0 (length),8.586806431599406
+w_ln,"cross-coupled NMOS M3, M4",2.3915966443818104
+w_lp,"cross-coupled PMOS M5, M6",2.0824583650890367
+w_rso,"reset PMOS on the outputs M7, M8",1.1256749258639411
+w_rsi,"reset PMOS on the internal nodes P, Q: M9, M10",1.0372006675528396

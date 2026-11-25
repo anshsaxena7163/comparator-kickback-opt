@@ -1,0 +1,9 @@
+name,w_in,l_in,w_tail,l_tail,w_ln,w_lp,w_rso,w_rsi,E_fJ,d_ps,kb_5k_mV,bal.,2:1,5:1,SAR 5:1,10:1
+Hand design,8.0,0.15,8.0,0.15,4.0,4.0,2.0,2.0,263.68,178.6,295.0,ok,WRONG,WRONG,WRONG,WRONG
+"Yuan, literal",8.0,0.15,8.0,2.0,4.0,4.0,2.0,2.0,689.37,581.2,456.6,ok,WRONG,WRONG,WRONG,WRONG
+"Yuan, scaled",8.0,0.15,0.42,2.0,4.0,4.0,2.0,2.0,170.33,4154.9,150.2,slow,slow,slow,slow,slow
+"E-D only, fastest",13.61,0.15,18.61,0.15,2.5,0.86,0.62,0.6,291.73,148.2,197.2,ok,WRONG,WRONG,WRONG,WRONG
+"E-D only, lowest E",5.96,0.21,0.76,0.15,0.57,0.53,0.45,0.43,110.26,393.3,130.6,ok,WRONG,WRONG,WRONG,WRONG
+Robust A,2.45,0.5,0.43,0.65,0.52,0.76,0.45,0.44,104.09,1371.5,140.3,ok,ok,ok,ok,WRONG
+Robust B,2.96,0.41,0.45,0.77,0.62,0.83,0.5,1.04,117.10,1459.0,187.0,ok,ok,ok,ok,WRONG
+Robust C,2.04,0.59,0.43,0.91,0.77,1.02,0.54,0.47,111.24,1824.6,143.5,ok,ok,ok,ok,WRONG
