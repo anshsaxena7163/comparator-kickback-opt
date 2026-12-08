@@ -1,0 +1,21 @@
+ISF derivation of k (240 cases, 12 designs, 2656 s)
+  self-check, integral of the ISF G: median 0.984 (range 0.972-1.037); 1 = consistent
+  linearity (half pulse / full pulse at the ISF peak): 0.990-1.011; 1 = linear
+  outcomes here agree with wall_model.csv in 100.0% of 240 cases
+  k from the ISF: median 0.694, middle half 0.442-0.890, all 0.061-1.511   (fitted: 0.69)
+    robust-front designs: median 0.731; balanced-front designs: median 0.678
+  decision rule with NO fitted constant (vid*G + D > 0): 100.0% of 240 cases correct
+  fitted rule (k = 0.69) on the same outcomes:      97.1%
+  per design: design front G median-k
+      0 fixed:R1k  1.037 0.142
+      1 fixed:R1k  1.005 0.533
+      2 fixed:R1k  0.972 0.799
+      3 fixed:R1k  1.012 0.982
+      4 fixed:R1k  0.982 0.779
+      5 fixed:R1k  0.987 0.663
+      6 robust     0.981 0.775
+      7 robust     0.977 0.722
+      8 robust     0.976 0.729
+      9 robust     0.980 0.731
+     10 robust     0.987 0.685
+     11 robust     0.986 0.678
