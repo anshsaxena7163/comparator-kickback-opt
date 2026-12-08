@@ -2,7 +2,7 @@
 
 Code and simulation data for the paper
 
-> A. Saxena, "Source-Imbalance Kickback in StrongARM Comparators: Multi-Objective
+> A. Saxena, R. Longkumer and N. Jaglan, "Source-Imbalance Kickback in StrongARM Comparators: Multi-Objective
 > Sizing and a Delay-Wall Model," submitted, 2026.
 
 When the two inputs of a dynamic comparator see unequal source resistances, as in
