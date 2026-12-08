@@ -147,3 +147,57 @@ ax.set_ylabel("$v_\\mathrm{id}$ (mV, jittered)")
 ax.set_title("(b) Decision rule", loc="left")
 ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1.0), frameon=False, ncol=1, borderaxespad=0, handletextpad=0.3)
 save(fig, "fig_wall.pdf")
+ISF_CURVES, ISF_K = "results/isf/isf_curves.csv", "results/isf/isf_k.csv"
+if os.path.exists(ISF_CURVES) and os.path.exists(ISF_K):
+    cases = list(csv.DictReader(open(ISF_K)))
+    for r in cases:
+        for f in ("vid", "dr", "k_isf", "Q", "T_int"):
+            r[f] = float(r[f])
+        for f in ("pred_fit", "correct"):
+            r[f] = r[f] == "True"
+    t10 = {r["design"]: r["T_int"] for r in cases if abs(r["vid"] - 0.01) < 1e-9}
+    curves = list(csv.DictReader(open(ISF_CURVES)))
+    fig, axes = plt.subplots(1, 2, figsize=(3.5, 2.35), constrained_layout=True)
+    ax = axes[0]
+    for d in sorted({r["design"] for r in curves}, key=int):
+        rr = [r for r in curves if r["design"] == d]
+        rob = rr[0]["front"] == "robust"
+        T = t10[d]
+        ax.plot([float(r["tau_s"]) / T for r in rr], [float(r["g_per_s"]) * T for r in rr], lw=0.9,
+                color=C1 if rob else C2, alpha=0.85)
+    ax.set_xlim(-0.2, 3.0), ax.set_ylim(-0.1, 3.2)
+    ax.set_xlabel("$t\\,/\\,T_\\mathrm{int}$ (10 mV)")
+    ax.set_ylabel("$g\\,T_\\mathrm{int}$")
+    ax.set_title("(a) ISF", loc="left")
+    ax = axes[1]
+    band = [r for r in cases if 0.5 <= r["vid"] * r["T_int"] / (0.69 * r["Q"] * r["dr"]) <= 2]
+    rng = np.random.default_rng(0)
+    for r in band:                                   # one jitter per case, shared by its marker and its ring
+        r["x"] = r["vid"] * 1e3 * np.exp(rng.normal(0, 0.07))
+    for fr, mk, c in (("robust", "o", C1), ("fixed", "s", C2)):
+        rr = [r for r in band if r["front"].startswith(fr)]
+        ax.scatter([r["x"] for r in rr], [r["k_isf"] for r in rr], s=7, marker=mk, color=c, linewidths=0, zorder=3)
+    fs = [r for r in band if r["pred_fit"] and not r["correct"]]
+    ax.scatter([r["x"] for r in fs], [r["k_isf"] for r in fs], s=26, facecolors="none",
+               edgecolors=INK, linewidths=0.6, zorder=4)
+    ax.axhline(0.69, color=INK, lw=0.7, ls="--")
+    ax.axhline(0.9, color=INK, lw=0.7, ls=":")
+    for yv, lab in ((0.69, "0.69"), (0.9, "0.9")):
+        ax.annotate(lab, (1.0, yv), xycoords=("axes fraction", "data"), xytext=(2, 0), textcoords="offset points",
+                    va="center", ha="left", fontsize=6.2, color=INK, annotation_clip=False)
+    ax.set_xscale("log"), ax.set_xlim(1.5, 30), ax.set_ylim(0.2, 1.4)
+    plots.plain_log(ax, y=False, xticks=(2, 5, 10, 20))
+    ax.set_xlabel("$v_\\mathrm{id}$ (mV)")
+    ax.set_ylabel("$k_\\mathrm{ISF}$")
+    ax.set_title("(b) $k$ near the boundary", loc="left")
+    from matplotlib.lines import Line2D
+    handles = [Line2D([], [], color=C1, lw=0.9, marker="o", ms=3, mew=0, label="robust front"),
+               Line2D([], [], color=C2, lw=0.9, marker="s", ms=3, mew=0, label="balanced-source front"),
+               Line2D([], [], ls="none", marker="o", ms=5, mfc="none", mec=INK, mew=0.6,
+                      label="false-safe with $k$ = 0.69")]
+    fig.legend(handles=handles, loc="outside lower center", ncol=3, frameon=False, handlelength=1.4,
+               columnspacing=0.8, handletextpad=0.4)
+    save(fig, "fig_isf.pdf")
+    print(f"ISF figure: {len(band)} near-boundary cases, {len(fs)} false-safe with k = 0.69")
+else:
+    print("(no results/isf: Fig. 5 skipped; run scripts/15_isf_k.py)")
